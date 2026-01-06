@@ -1,0 +1,164 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and fixes in RankRocket/ContentIQ to stay informed on new features.
+---
+
+## Recent Updates
+
+Stay current with RankRocket/ContentIQ by reviewing the latest releases. You receive new features, performance improvements, and critical bug fixes to optimize your SEO workflows and content analysis.
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time content scoring with AI-driven keyword suggestions
+- Introduced bulk analysis for up to `100` URLs at once
+
+## Improvements
+
+- Enhanced dashboard load times by `40%`
+- Better integration with Google Search Console API
+
+## Bug Fixes
+
+- Fixed intermittent failures in rank tracking reports
+- Resolved export issues for CSV files with large datasets
+
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched ContentIQ Analyzer for semantic content optimization
+- Added webhook support for custom notifications
+
+## Breaking Changes
+
+- Updated API authentication to use `{API_KEY}` header instead of query param
+- Deprecated legacy `/v1/rankings` endpoint; migrate to `/v2/rankings`
+
+## Bug Fixes
+
+- Corrected SERP data caching inconsistencies
+- Fixed mobile responsiveness in report views
+
+</Update>
+
+<Update label="2024-08-05" description="v1.9.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Optimized competitor analysis queries for faster results
+- Improved accuracy of backlink quality scoring
+
+## Bug Fixes
+
+- Patched security vulnerability in webhook validation (CVE-2024-5678)
+- Fixed crash when processing malformed JSON inputs
+
+</Update>
+
+## Upcoming Features
+
+Look ahead to what's next in RankRocket/ContentIQ. These previews help you plan integrations and workflows.
+
+<Columns cols={3}>
+
+<Card title="AI Competitor Insights" icon="zap" href="/docs/ai-features">
+
+Get automated insights on competitor strategies.
+
+</Card>
+
+<Card title="Custom Dashboards" icon="bar-chart-3" href="/docs/dashboards">
+
+Build personalized views with drag-and-drop widgets.
+
+</Card>
+
+<Card title="Voice Search Optimization" icon="mic" href="/docs/voice-search">
+
+Analyze and optimize for voice queries.
+
+</Card>
+
+</Columns>
+
+## Migration Guide
+
+Follow these steps to update smoothly, especially for breaking changes in v2.0.0.
+
+<Callout kind="alert">
+
+Review all breaking changes before updating. Test in staging first.
+
+</Callout>
+
+<Steps>
+
+<Step title="Update SDK" icon="download">
+
+Install the latest version across platforms.
+
+<CodeGroup tabs="npm,yarn">
+
+````bash
+npm install rankrocket-contentiq@latest
+````
+
+````bash
+yarn add rankrocket-contentiq@latest
+````
+
+</CodeGroup>
+
+</Step>
+
+<Step title="Update Authentication" icon="lock">
+
+Switch to header-based auth.
+
+<CodeGroup tabs="JavaScript,Python">
+
+````javascript
+const response = await fetch('https://api.example.com/v2/rankings', {
+  headers: {
+    'Authorization': `Bearer ${YOUR_API_KEY}`
+  }
+});
+````
+
+````python
+import requests
+response = requests.get('https://api.example.com/v2/rankings', 
+                       headers={'Authorization': f'Bearer {YOUR_API_KEY}'})
+````
+
+</CodeGroup>
+
+</Step>
+
+<Step title="Test Integrations" icon="play-circle">
+
+Run your test suite and validate webhooks at `https://your-webhook-url.com/webhook`.
+
+</Step>
+
+</Steps>
+
+## Stay Informed
+
+Subscribe to updates via these channels.
+
+<Card title="GitHub Releases" icon="github" href="https://github.com/rankrocket/contentiq/releases" target="_blank" horizontal>
+
+Follow for source code and detailed changelogs.
+
+</Card>
+
+<Card title="API Status" icon="activity" href="https://status.example.com" target="_blank" horizontal>
+
+Monitor uptime and incidents.
+
+</Card>

@@ -1,0 +1,137 @@
+---
+title: Integrations and Connections
+description: Learn how to connect RankRocket/ContentIQ with third-party services to enhance your documentation workflow.
+---
+
+## Overview
+
+Connect RankRocket/ContentIQ to your favorite tools to automate workflows, receive notifications, and import data seamlessly. Supported integrations include GitHub for repo syncing, Slack for alerts, and project management apps like Jira. Use webhooks for real-time updates and the API for custom extensions.
+
+<Callout kind="tip">
+  Start with GitHub and Slack integrations for quick wins, then explore webhooks for advanced automation.
+</Callout>
+
+## Popular Integrations
+
+Explore ready-to-use connections that supercharge your documentation process.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com/marketplace?type=integrations">
+    Sync repositories automatically. Push docs from GitHub branches to live pages.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="/configuration#slack-setup">
+    Get instant notifications on doc publishes, comments, and approvals.
+  </Card>
+  <Card title="Jira" icon="package" href="/configuration#jira-sync">
+    Link docs to tickets. Update project status with documentation changes.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks notify external services of events like doc publishes or updates. Configure them in your dashboard at `https://dashboard.example.com/settings/webhooks`.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to Settings {`>`} Webhooks {`>`} New Webhook.
+    
+    Enter your endpoint URL, such as `https://your-webhook-url.com/rankrocket`.
+  </Step>
+  <Step title="Select Events" icon="zap">
+    Choose events: `doc.published`, `doc.updated`, `comment.added`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload, then save.
+  </Step>
+</Steps>
+
+Example webhook payload:
+
+<CodeGroup tabs="JSON">
+  ```json
+  {
+    "event": "doc.published",
+    "doc_id": "doc_123abc",
+    "url": "https://docs.example.com/project-guide",
+    "timestamp": "2024-10-15T10:30:00Z"
+  }
+  ```
+</CodeGroup>
+
+## API Access for Custom Extensions
+
+Build custom integrations using the REST API at `https://api.example.com/v1`. Authenticate with `Authorization: Bearer YOUR_API_KEY`.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token obtained from dashboard.
+</ParamField>
+
+<Tabs>
+  <Tab title="JavaScript" icon="code">
+    ```javascript
+    const response = await fetch('https://api.example.com/v1/docs', {
+      headers: {
+        'Authorization': 'Bearer YOUR_API_KEY',
+        'Content-Type': 'application/json'
+      }
+    });
+    const docs = await response.json();
+    console.log(docs);
+    ```
+  </Tab>
+  <Tab title="Python" icon="python">
+    ```python
+    import requests
+    
+    headers = {
+        'Authorization': 'Bearer YOUR_API_KEY',
+        'Content-Type': 'application/json'
+    }
+    response = requests.get('https://api.example.com/v1/docs', headers=headers)
+    docs = response.json()
+    print(docs)
+    ```
+  </Tab>
+</Tabs>
+
+## Importing Data from External Sources
+
+Import Markdown files, CSVs, or JSON from GitHub repos or cloud storage.
+
+<Expandable title="Advanced Import Options" default-open="false">
+  Use the API endpoint `POST /v1/imports` with multipart form data.
+  
+  <Request tabs="cURL">
+    ```bash
+    curl -X POST https://api.example.com/v1/imports \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -F "file=@docs.md" \
+      -F "source=github"
+    ```
+  </Request>
+</Expandable>
+
+## Syncing with Project Management Apps
+
+Connect to Jira, Asana, or Trello for bidirectional syncing.
+
+| App     | Sync Features                  | Setup Time |
+|---------|--------------------------------|------------|
+| Jira    | Tickets {`↔`} Docs            | 5 minutes |
+| Asana   | Tasks {`→`} Doc Comments      | 3 minutes |
+| Trello  | Cards {`→`} Doc Sections      | 2 minutes |
+
+<Callout kind="info">
+  After setup, monitor sync status in the dashboard integrations tab. Resolve errors via the logs.
+</Callout>
+
+```mermaid
+graph LR
+    A[RankRocket] --> B[Webhook/API]
+    B --> C[GitHub]
+    B --> D[Slack]
+    B --> E[Jira]
+    style A fill:#60ace3
+```
+
+Visit [GitHub Integration](/introduction#github) for detailed setup or explore the [full API reference](/quickstart) next.

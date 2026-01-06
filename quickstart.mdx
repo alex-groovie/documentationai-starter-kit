@@ -1,0 +1,162 @@
+---
+title: Getting Started with RankRocket/ContentIQ
+description: Set up your account, create your first documentation space, and start organizing content in under 5 minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- A valid email address for account verification
+- Optional: An API key if you plan to integrate programmatically later
+
+</Callout>
+
+<Callout kind="tip">
+
+The entire setup takes `<5` minutes. No credit card required for the free tier.
+
+</Callout>
+
+## Create Your Account
+
+Sign up for RankRocket/ContentIQ to access your documentation workspace.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="globe">
+    Open your browser and navigate to `https://app.rankrocket.com`.
+
+    Click **Sign Up** in the top right corner.
+  </Step>
+  <Step title="Register" icon="user-plus">
+    Enter your email address and create a strong password.
+
+    Verify your email by clicking the link sent to your inbox.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the dashboard and sign in with your credentials.
+
+    You'll land on the main workspace dashboard.
+  </Step>
+</Steps>
+
+## Create Your First Documentation Project
+
+Organize your content by creating a new space.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    Click **New Space** on the dashboard.
+
+    Name it something like `My Project Docs`.
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Select your preferred theme (brand color `#60ace3`) and set visibility to **Private**.
+
+    Click **Create Space**.
+  </Step>
+</Steps>
+
+## Interface Tour
+
+Familiarize yourself with the core interface using these key sections.
+
+<Columns cols={3}>
+  <Card title="Editor Panel" icon="edit-3" href="#editor">
+    Write and format your MDX documentation with live syntax highlighting.
+  </Card>
+  <Card title="Preview Pane" icon="eye" href="#preview">
+    Real-time preview of your rendered docs with components.
+  </Card>
+  <Card title="File Tree" icon="file-tree" href="#files">
+    Navigate and manage your documentation files and folders.
+  </Card>
+</Columns>
+
+## Upload Initial Documents
+
+Add your first content to the space.
+
+<Tabs>
+  <Tab title="Drag & Drop" icon="upload">
+    Open your space and drag files directly into the file tree.
+
+    Supported formats: MDX, MD, TXT, images (PNG, JPG).
+  </Tab>
+  <Tab title="API Upload" icon="api">
+    Use the upload API for automation.
+
+    <CodeGroup tabs="JavaScript,cURL">
+      ````javascript
+      const formData = new FormData();
+      formData.append('file', documentFile);
+      formData.append('spaceId', 'your-space-id');
+
+      const response = await fetch('https://api.rankrocket.com/v1/spaces/upload', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${YOUR_API_KEY}`
+        },
+        body: formData
+      });
+      ````
+
+      ````bash
+      curl -X POST https://api.rankrocket.com/v1/spaces/upload \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -F "file=@/path/to/document.mdx" \
+        -F "spaceId=your-space-id"
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Save and Preview Changes
+
+Persist your work and verify the output.
+
+<Steps>
+  <Step title="Edit Content" icon="edit">
+    Open a file like `quickstart.mdx` and add your first heading.
+
+    Use the editor's autocomplete for components like `<Callout>`.
+  </Step>
+  <Step title="Save" icon="save">
+    Press `Ctrl+S` (`Cmd+S` on Mac) or click **Save**.
+
+    Changes sync automatically every 30 seconds.
+  </Step>
+  <Step title="Preview" icon="eye">
+    Switch to the preview tab to see live rendering.
+
+    Share the generated URL: `https://docs.rankrocket.com/your-space/quickstart`.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and webhooks.
+  </Card>
+  <Card title="Advanced Components" icon="puzzle" href="/components">
+    Explore custom MDX components and integrations.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with the latest features.
+  </Card>
+  <Card title="Help Center" icon="help-circle" href="/help-center">
+    FAQs and troubleshooting guides.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Login fails?** Check your email verification status.
+- **Upload errors?** Ensure files are `<10MB` and API key is valid.
+- **Preview blank?** Refresh the browser and check console for JS errors.
+
+</Expandable>

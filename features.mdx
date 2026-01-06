@@ -1,0 +1,128 @@
+---
+title: Core Features of RankRocket/ContentIQ
+description: Explore the essential tools and capabilities that make RankRocket/ContentIQ ideal for documentation management.
+---
+
+## Overview
+
+RankRocket/ContentIQ provides powerful tools to streamline your documentation workflow. You organize content into intuitive structures, collaborate seamlessly with teams, track changes over time, search efficiently, and customize your spaces to fit your needs. These features ensure your docs stay current and accessible.
+
+<Callout kind="info">
+  Start by creating a new documentation space to experience these features firsthand.
+</Callout>
+
+## Key Features Overview
+
+<Columns cols={3}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Structure your docs with nested folders and intuitive navigation.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share and co-edit docs securely with role-based access.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track every change with full revision history and restores.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Search Tools" icon="search" href="#search-tools">
+    Find content instantly with advanced filtering.
+  </Card>
+  <Card title="Customization" icon="settings" href="#customization">
+    Tailor your space with themes, layouts, and integrations.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+You create hierarchical folder structures to keep your documentation organized. Drag and drop pages between folders, rename them, or archive unused ones.
+
+<Steps>
+  <Step title="Create a Folder" icon="folder-plus">
+    Navigate to your space root and select `New Folder`. Name it descriptively, like `API Reference`.
+  </Step>
+  <Step title="Move Documents">
+    Select pages, then use the `Move to` option to nest them under your new folder.
+  </Step>
+  <Step title="Reorder">
+    Drag folders in the sidebar to set your preferred hierarchy.
+  </Step>
+</Steps>
+
+## Collaboration and Sharing Options
+
+Invite team members and control permissions precisely. You share public links or embed docs externally.
+
+<Tabs>
+  <Tab title="Team Invite" icon="mail">
+    Go to `Space Settings > Members` and add emails. Assign roles: `Editor`, `Viewer`, or `Admin`.
+  </Tab>
+  <Tab title="Public Sharing" icon="share-2">
+    Toggle `Public Access` in page settings. Generate a shareable link with optional password protection.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use role-based access to prevent accidental edits in production docs.
+</Callout>
+
+## Version History and Tracking
+
+Every edit creates a snapshot. You view diffs, restore versions, or compare changes side-by-side.
+
+```mermaid
+graph TD
+    A[New Edit] --> B[Auto-Save Snapshot]
+    B --> C[Version History]
+    C --> D[View Diff]
+    C --> E[Restore Version]
+```
+
+To access history:
+
+1. Open a page.
+2. Click `History` in the top bar.
+3. Select a version to preview or restore.
+
+## Search and Filtering Tools
+
+Search across your entire space with full-text indexing. Filter by tags, folders, or dates.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Search via API
+  const results = await fetch('https://api.example.com/search?q=authentication&filter=folder:api', {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const docs = await results.json();
+  ```
+  ```python
+  import requests
+  response = requests.get(
+      'https://api.example.com/search',
+      params={'q': 'authentication', 'filter': 'folder:api'},
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+  )
+  docs = response.json()
+  ```
+</CodeGroup>
+
+## Customization of Documentation Spaces
+
+Tailor your space with custom themes, sidebars, and API integrations. Apply your brand color `#60ace3` for a cohesive look.
+
+<Expandable title="Advanced CSS Customization" default-open="false">
+  Inject custom styles in `Space Settings > Appearance`:
+
+  ```css
+  :root {
+    --brand-primary: #60ace3;
+  }
+  .sidebar {
+    background: var(--brand-primary);
+  }
+  ```
+</Expandable>
+
+These features empower you to manage professional documentation efficiently. Explore [Quickstart](/quickstart) to set up your first space.

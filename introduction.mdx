@@ -1,0 +1,107 @@
+---
+title: Introduction to RankRocket/ContentIQ
+description: Discover RankRocket/ContentIQ, a powerful SaaS platform designed for organizing and managing all your project documentation efficiently.
+---
+
+## Overview
+
+RankRocket/ContentIQ empowers you to centralize, organize, and collaborate on all your project documentation in one intuitive SaaS platform. You create structured docs spaces, version control changes, and share knowledge seamlessly with your team. Whether you manage technical specs, user guides, or project roadmaps, RankRocket/ContentIQ streamlines your workflow and keeps everything accessible.
+
+This documentation helps you get started quickly, explore advanced features, and integrate with your tools.
+
+## Key Features
+
+Discover the core capabilities that make RankRocket/ContentIQ stand out.
+
+<Columns cols={3}>
+  <Card title="Docs Spaces" icon="book-open" href="/docs/spaces">
+    Organize documentation into dedicated spaces for projects, teams, or clients. Embed rich content like code, images, and videos effortlessly.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versioning">
+    Track changes with Git-like versioning. Roll back edits and maintain a complete history without complexity.
+  </Card>
+  <Card title="Collaboration" icon="users" href="/docs/collaboration">
+    Real-time editing, comments, and permissions ensure your team works together securely.
+  </Card>
+</Columns>
+
+## Benefits for Teams
+
+RankRocket/ContentIQ delivers immediate value for projects of any scale.
+
+<Tabs>
+  <Tab title="Teams" icon="users">
+    Centralize knowledge to reduce onboarding time by up to 50%. Assign roles and permissions to control access precisely.
+  </Tab>
+  <Tab title="Projects" icon="folder">
+    Link docs to tasks and milestones. Search across all content instantly for faster decision-making.
+  </Tab>
+  <Tab title="Scalability" icon="trending-up">
+    Handle unlimited docs without performance dips. Integrate with `https://api.example.com` for custom automations.
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://app.rankrocket.com` and create your free account. Verify your email to unlock full features.
+  </Step>
+  <Step title="Create Space" icon="plus">
+    Click "New Space" and name it for your project, like "Q4 Product Launch".
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Start writing with Markdown or MDX. Use the visual editor for non-technical users.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+  # Install CLI tool
+  npm install -g @rankrocket/cli
+
+  # Initialize a new space
+  rankrocket init my-project --template docs
+  ```
+  ```javascript
+  // API example to create a space
+  const response = await fetch('https://api.example.com/v1/spaces', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+    body: JSON.stringify({ name: 'My Project' })
+  });
+  ```
+</CodeGroup>
+
+## Brand Guidelines
+
+Follow these to maintain consistency across your docs.
+
+<Callout kind="info">
+  Primary brand color: `#60ace3`. Use it for headers, buttons, and accents. Pair with neutral grays for readability.
+  
+  - Primary: `#60ace3`
+  - Secondary: `#2a4d69`
+  - Text: `#1a1a1a`
+  
+  Avoid altering the hue. Test contrast ratios for accessibility.
+</Callout>
+
+## Next Steps
+
+Dive deeper with these guides.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first space and invite collaborators.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys and OAuth.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Explore the [changelog](/changelog) for the latest updates. Need help? Join our community forum.
+</Callout>
